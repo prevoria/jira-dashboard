@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  jira-dashboard:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - JIRA_BASE_URL=${JIRA_BASE_URL}
+      - JIRA_EMAIL=${JIRA_EMAIL}
+      - JIRA_API_TOKEN=${JIRA_API_TOKEN}
+      - JIRA_PROJECT_KEYS=${JIRA_PROJECT_KEYS}
+      - JIRA_JQL_EXTRA=${JIRA_JQL_EXTRA}
+      - DASH_TIMEZONE=${DASH_TIMEZONE}
+      - CACHE_TTL_MINUTES=${CACHE_TTL_MINUTES}
+      - DATABASE_URL=file:./dev.db
+    volumes:
+      - ./prisma:/app/prisma
+    restart: unless-stopped
