@@ -1,0 +1,42 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Issue {
+  id            String   @id // Jira issue id
+  key           String   @unique
+  projectKey    String
+  summary       String
+  status        String
+  assignee      String?
+  reporter      String?
+  priority      String?
+  issuetype     String
+  created       DateTime
+  updated       DateTime
+  resolved      DateTime?
+  storyPoints   Float?
+  sprintNames   String   // JSON string for boards
+  labels        String   // JSON string
+  leadTimeDays  Float?
+  cycleTimeDays Float?
+  slaBreach     Boolean  @default(false)
+  raw           Json
+  syncedAt      DateTime @default(now())
+}
+
+model SyncRun {
+  id        String   @id @default(cuid())
+  startedAt DateTime @default(now())
+  finishedAt DateTime?
+  ok        Boolean?
+  note      String?
+}
